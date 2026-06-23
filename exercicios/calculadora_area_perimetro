@@ -1,0 +1,22 @@
+<?php
+
+// Entrada: Leia a base e a altura do retângulo
+echo "Digite a base do retângulo (em metros): ";
+$base = (float) readline();
+
+echo "Digite a altura do retângulo (em metros): ";
+$altura = (float) readline();
+
+// Processamento: Calcule a área e o perímetro
+$area = $base * $altura;
+$perimetro = 2 * ($base + $altura);
+
+// Formatação para exibição (padrão brasileiro com vírgula)
+$area_formatada = number_format($area, 2, ',', '.');
+$perimetro_formatado = number_format($perimetro, 2, ',', '.');
+
+// Saída: Exiba a área (m²) e o perímetro (m)
+echo "----------------------------------------\n";
+echo "Área do retângulo: {$area_formatada} m²\n";
+echo "Perímetro do retângulo: {$perimetro_formatado} m\n";
+echo "----------------------------------------\n";

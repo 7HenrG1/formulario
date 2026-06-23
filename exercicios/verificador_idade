@@ -1,0 +1,22 @@
+<?php
+
+// Entrada: Leia o ano de nascimento
+echo "Digite o seu ano de nascimento: ";
+$ano_nascimento = (int) readline();
+
+// Processamento: Calcule a idade atual com base no ano vigente (2026)
+$ano_atual = 2026;
+$idade = $ano_atual - $ano_nascimento;
+
+echo "----------------------------------------\n";
+echo "Idade: {$idade} anos\n";
+
+// Processamento da Situação e Saída
+if ($idade >= 18 && $idade < 70) {
+    echo "Situação: Voto Obrigatório\n";
+} elseif (($idade >= 16 && $idade < 18) || $idade >= 70) {
+    echo "Situação: Voto Facultativo\n";
+} else {
+    echo "Situação: Não pode votar\n";
+}
+echo "----------------------------------------\n";

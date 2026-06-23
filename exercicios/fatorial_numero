@@ -1,0 +1,22 @@
+<?php
+
+// Simulando o dado que viria do formulário
+$_POST['numero'] = 5; 
+
+// Entrada: Captura o valor vindo do POST
+$n = (int)$_POST["numero"];
+
+// Processamento: Validação e cálculo do fatorial
+if ($n < 0) {
+    echo "Não é possível calcular o fatorial de um número negativo.\n";
+} else {
+    $fatorial = 1;
+    
+    // O laço multiplica o resultado decrescendo de N até 1
+    for ($i = $n; $i > 1; $i--) {
+        $fatorial *= $i; // Equivalente a: $fatorial = $fatorial * $i;
+    }
+
+    // Saída: Exibe o resultado do fatorial
+    echo "O fatorial de {$n} é {$fatorial}\n";
+}

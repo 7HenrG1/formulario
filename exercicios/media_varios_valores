@@ -1,0 +1,30 @@
+<?php
+
+// Simulando os dados que viriam do formulário (5 campos com name = "notas[]")
+$_POST['notas'] = [7.5, 8.0, 6.5, 9.0, 7.0];
+
+// Entrada: Captura o array de notas vindo do POST
+$notas = $_POST['notas'];
+
+// Processamento: Inicializa a variável para somar os valores
+$soma = 0;
+
+// Laço foreach para percorrer o array e somar todas as notas
+foreach ($notas as $nota) {
+    $soma += (float)$nota;
+}
+
+// Descobre a quantidade de elementos no array para calcular a média
+$quantidade_notas = count($notas);
+
+if ($quantidade_notas > 0) {
+    $media = $soma / $quantidade_notas;
+
+    // Formatação para exibição
+    $media_formatada = number_format($media, 2, ',', '.');
+
+    // Saída: Exibe a média calculada
+    echo "A média das {$quantidade_notas} notas é: {$media_formatada}\n";
+} else {
+    echo "Nenhuma nota foi enviada para o cálculo.\n";
+}

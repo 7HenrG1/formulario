@@ -1,0 +1,28 @@
+<?php
+
+// Simulando os dados que viriam do formulário
+$_POST['numero_inicial'] = 5;
+$_POST['numero_final'] = 15;
+
+// Entrada: Captura os valores vindos do POST
+$inicio = (int)$_POST["numero_inicial"];
+$fim = (int)$_POST["numero_final"];
+
+// Array para armazenar os números pares encontrados
+$pares = [];
+
+// Processamento: Garante que o laço funcione mesmo se o número inicial for maior que o final
+$menor = min($inicio, $fim);
+$maior = max($inicio, $fim);
+
+// Laço para "varrer" o intervalo
+for ($i = $menor; $i <= $maior; $i++) {
+    // Verifica se o número atual é par
+    if ($i % 2 == 0) {
+        $pares[] = $i; // Adiciona o número par ao array
+    }
+}
+
+// Saída: Transforma o array em uma lista separada por vírgulas e exibe o resultado
+$lista_pares = implode(", ", $pares);
+echo "Pares entre {$inicio} e {$fim}: {$lista_pares}\n";

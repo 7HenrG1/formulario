@@ -1,0 +1,22 @@
+<?php
+
+// Entrada: Lê os valores do terminal
+echo "Digite o valor em Reais (R$): ";
+$valor_reais = (float) readline();
+
+echo "Digite a cotação do Dólar hoje (US$): ";
+$cotacao_dolar = (float) readline();
+
+// Processamento: Calcula o valor correspondente em Dólares
+if ($cotacao_dolar > 0) {
+    $valor_dolares = $valor_reais / $cotacao_dolar;
+
+    // Formatação: Ajusta para exibir sempre com duas casas decimais e vírgula
+    $reais_formatado = number_format($valor_reais, 2, ',', '.');
+    $dolares_formatado = number_format($valor_dolares, 2, ',', '.');
+
+    // Saída: Exibe o resultado na tela
+    echo "R$ {$reais_formatado} equivalem a US$ {$dolares_formatado}\n";
+} else {
+    echo "A cotação do dólar precisa ser maior que zero.\n";
+}

@@ -1,0 +1,22 @@
+<?php
+
+// Simulando o dado que viria do formulário
+$_POST['numero_limite'] = 10; 
+
+// Entrada: Captura o valor vindo do POST
+$n = (int)$_POST["numero_limite"];
+
+// Processamento: Validação e cálculo da soma progressiva
+if ($n <= 0) {
+    echo "Por favor, insira um número inteiro positivo.\n";
+} else {
+    $soma = 0;
+
+    // O laço percorre de 1 até o número informado, acumulando os valores
+    for ($i = 1; $i <= $n; $i++) {
+        $soma += $i; // Equivalente a: $soma = $soma + $i;
+    }
+
+    // Saída: Exibe o resultado acumulado
+    echo "A soma dos números de 1 a {$n} é {$soma}\n";
+}

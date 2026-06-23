@@ -1,0 +1,23 @@
+<?php
+
+// Entrada: Leia a distância percorrida e o combustível gasto
+echo "Digite a distância total percorrida (em Km): ";
+$distancia = (float) readline();
+
+echo "Digite o total de combustível gasto (em litros): ";
+$combustivel = (float) readline();
+
+// Processamento: Calcule o consumo médio (Km/L)
+if ($combustivel > 0) {
+    $consumo_medio = $distancia / $combustivel;
+
+    // Formatação: Define duas casas decimais
+    $consumo_formatado = number_format($consumo_medio, 2, ',', '.');
+
+    // Saída: Exiba o consumo médio
+    echo "----------------------------------------\n";
+    echo "Consumo médio: {$consumo_formatado} Km/L\n";
+    echo "----------------------------------------\n";
+} else {
+    echo "O combustível gasto deve ser maior que zero para calcular o consumo.\n";
+}

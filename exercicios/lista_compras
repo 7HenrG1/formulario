@@ -1,0 +1,20 @@
+<?php
+
+// Simulando os dados que viriam do formulário (apenas os itens marcados são enviados)
+$_POST['itens'] = ['Arroz', 'Leite', 'Ovos'];
+
+// Entrada: Captura o array de itens vindo do POST
+// Usamos o operador de coalescência nula (??) caso nenhum checkbox tenha sido marcado
+$itens_selecionados = $_POST['itens'] ?? [];
+
+// Processamento e Saída: Verifica se o array não está vazio e lista os itens
+if (!empty($itens_selecionados)) {
+    echo "Itens selecionados:\n";
+    
+    // Laço foreach para listar cada item que foi selecionado
+    foreach ($itens_selecionados as $item) {
+        echo "- " . htmlspecialchars($item) . "\n";
+    }
+} else {
+    echo "Nenhum item foi selecionado.\n";
+}

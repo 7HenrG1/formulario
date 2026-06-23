@@ -1,0 +1,27 @@
+<?php
+
+// Entrada: Leia as duas notas do aluno
+echo "Digite a primeira nota (N1 - 0 a 10): ";
+$n1 = (float) readline();
+
+echo "Digite a segunda nota (N2 - 0 a 10): ";
+$n2 = (float) readline();
+
+// Processamento: Calcule a média
+$media = ($n1 + $n2) / 2;
+
+// Formatação da média para exibição
+$media_formatada = number_format($media, 1, ',', '.');
+
+echo "----------------------------------------\n";
+echo "Média final: {$media_formatada}\n";
+
+// Processamento da Situação e Saída
+if ($media >= 7) {
+    echo "Situação: APROVADO\n";
+} elseif ($media >= 4) {
+    echo "Situação: EM RECUPERAÇÃO\n";
+} else {
+    echo "Situação: REPROVADO\n";
+}
+echo "----------------------------------------\n";

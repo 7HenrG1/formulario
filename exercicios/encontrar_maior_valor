@@ -1,0 +1,28 @@
+<?php
+
+// Simulando os dados que viriam do formulário (5 campos com name="numeros[]")
+$_POST['numeros'] = [12, 45, 7, 89, 32];
+
+// Entrada: Captura o array de números vindo do POST
+$numeros = $_POST['numeros'];
+
+// Processamento: Verifica se o array não está vazio para evitar erros
+if (!empty($numeros)) {
+    // Inicia a variável $maior com o primeiro elemento do array
+    $maior = (float)$numeros[0];
+
+    // Laço foreach para percorrer o array e comparar os valores
+    foreach ($numeros as $numero) {
+        $numero_atual = (float)$numero;
+        
+        // Se o número atual for maior do que o guardado, atualiza a variável $maior
+        if ($numero_atual > $maior) {
+            $maior = $numero_atual;
+        }
+    }
+
+    // Saída: Exiba o maior número encontrado
+    echo "O maior número digitado foi: {$maior}\n";
+} else {
+    echo "Nenhum número foi enviado.\n";
+}

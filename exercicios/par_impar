@@ -1,0 +1,15 @@
+<?php
+
+// Entrada: Leia um número inteiro
+echo "Digite um número inteiro: ";
+$numero = (int) readline();
+
+// Processamento: Verifique se o número é par
+// O operador % calcula o resto da divisão por 2
+if ($numero % 2 == 0) {
+    // Saída se for par
+    echo "O número {$numero} é PAR\n";
+} else {
+    // Saída se for ímpar
+    echo "O número {$numero} é ÍMPAR\n";
+}

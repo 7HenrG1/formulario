@@ -1,0 +1,43 @@
+<?php
+
+// Simulando os dados que viriam do formulário (<input> e <select>)
+$_POST['n1'] = 10;
+$_POST['n2'] = 5;
+$_POST['operacao'] = "dividir"; // Opções: "somar", "subtrair", "multiplicar", "dividir"
+
+// Entrada: Captura os valores vindos do POST
+$n1 = (float)$_POST["n1"];
+$n2 = (float)$_POST["n2"];
+$operacao = $_POST["operacao"];
+
+// Processamento: Usando switch na variável da operação para realizar o cálculo correto
+switch ($operacao) {
+    case "somar":
+        $resultado = $n1 + $n2;
+        echo "{$n1} + {$n2} = {$resultado}\n";
+        break;
+        
+    case "subtrair":
+        $resultado = $n1 - $n2;
+        echo "{$n1} - {$n2} = {$resultado}\n";
+        break;
+        
+    case "multiplicar":
+        $resultado = $n1 * $n2;
+        echo "{$n1} * {$n2} = {$resultado}\n";
+        break;
+        
+    case "dividir":
+        // Validação da divisão por zero
+        if ($n2 != 0) {
+            $resultado = $n1 / $n2;
+            echo "{$n1} / {$n2} = {$resultado}\n";
+        } else {
+            echo "Erro: Não é possível dividir por zero.\n";
+        }
+        break;
+        
+    default:
+        echo "Operação inválida!\n";
+        break;
+}

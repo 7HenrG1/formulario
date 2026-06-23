@@ -1,0 +1,51 @@
+<?php
+
+// Simulando o dado que viria do formulário
+$_POST['mes_numero'] = 3; 
+
+// Entrada: Captura o valor vindo do POST
+$mes = (int)$_POST["mes_numero"];
+
+// Processamento: Associa o número ao nome do mês correspondente
+switch ($mes) {
+    case 1:
+        echo "1 - Janeiro\n";
+        break;
+    case 2:
+        echo "2 - Fevereiro\n";
+        break;
+    case 3:
+        echo "3 - Março\n";
+        break;
+    case 4:
+        echo "4 - Abril\n";
+        break;
+    case 5:
+        echo "5 - Maio\n";
+        break;
+    case 6:
+        echo "6 - Junho\n";
+        break;
+    case 7:
+        echo "7 - Julho\n";
+        break;
+    case 8:
+        echo "8 - Agosto\n";
+        break;
+    case 9:
+        echo "9 - Setembro\n";
+        break;
+    case 10:
+        echo "10 - Outubro\n";
+        break;
+    case 11:
+        echo "11 - Novembro\n";
+        break;
+    case 12:
+        echo "12 - Dezembro\n";
+        break;
+    default:
+        // Saída para números inválidos
+        echo "Mês inválido! Por favor, selecione um número de 1 a 12.\n";
+        break;
+}
